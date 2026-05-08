@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: guessword-backend
+
+  datasource:
+    url: jdbc:sqlite:./data/game.db
+    driver-class-name: org.sqlite.JDBC
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+# 词向量配置
+vectors:
+  path: ../vectors/vectors.json
+  common-words-path: ../common_words.txt
+
+# 游戏配置
+game:
+  rate-limit-seconds: 10
